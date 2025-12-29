@@ -1,0 +1,70 @@
+@model ContactCase.Domain.Entities.ContactForm
+@{
+    ViewData["Title"] = "İletişim Formu";
+}
+
+<div class="page-wrap">
+    <div class="form-wrapper">
+        <div class="mb-3 d-flex align-items-center gap-2">
+            <span class="hint-badge">İletişim</span>
+            <span class="text-muted small">Talebini buradan bırak, biz dönüş yapalım.</span>
+        </div>
+
+        <div class="form-shell">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h1 class="form-title mb-1">İletişim Formu</h1>
+                    <p class="form-subtitle mb-0">Temel bilgileri alıp en hızlı şekilde geri döneceğim.</p>
+                </div>
+            </div>
+
+            <form asp-action="Create" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label field-label">Ad Soyad</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Adınızı ve soyadınızı yazın" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Phone" class="form-label field-label">Telefon</label>
+                    <input asp-for="Phone" class="form-control" placeholder="+90..." />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label field-label">E-posta</label>
+                    <input asp-for="Email" class="form-control" placeholder="ornek@mail.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Department" class="form-label field-label">Departman</label>
+                    <select asp-for="Department" class="form-select" asp-items="Html.GetEnumSelectList<ContactCase.Domain.Entities.Department>()">
+                        <option value="">Seçiniz</option>
+                    </select>
+                    <span asp-validation-for="Department" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Message" class="form-label field-label">Mesaj</label>
+                    <textarea asp-for="Message" class="form-control" rows="4" placeholder="Kısaca ihtiyacını yaz, hızlıca dönüş yapayım."></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <button type="submit" class="btn btn-primary px-4">Gönder</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Kayıtları Gör</a>
+                    <!-- Liste sayfası opsiyonel; kayıtların düştüğünü göstermek için bıraktım. -->
+                </div>
+            </form>
+        </div>
+
+        <p class="footer-note mt-3">Gönderdikten sonra kayıtlar MSSQL’de dbo.ContactForms tablosuna düşüyor.</p>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

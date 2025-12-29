@@ -1,0 +1,141 @@
+/* Zemin ve tipografi: sade, scrollsuz görünüm için tam ekran yükseklik. */
+html { font-size: 16px; min-height: 100%; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at 15% 20%, #edf2ff, #f7f9ff 40%, #ffffff 85%);
+  color: #111827;
+}
+
+/* Kapsayıcı: form tek ekranda dursun diye max genişlik kısıt. */
+.page-wrap { padding: 20px 12px 28px; display: flex; justify-content: center; }
+.form-wrapper { width: 100%; max-width: 640px; }
+
+/* Kart görünümü. */
+.form-shell {
+  background: #ffffff;
+  border: 1px solid #e7ebf3;
+  border-radius: 16px;
+  box-shadow: 0 12px 36px rgba(17, 24, 39, 0.08);
+  padding: 18px 20px;
+}
+
+.form-shell .mb-3 { margin-bottom: 14px; }
+
+.form-title { font-weight: 800; letter-spacing: -0.3px; color: #0f172a; font-size: 1.4rem; }
+.form-subtitle { color: #6b7280; font-size: 0.9rem; }
+
+/* Input/Select odak: canlı hat ve hover. */
+.form-control,
+.form-select {
+  border-radius: 12px;
+  border: 1px solid #d7deed;
+  transition: all 0.15s ease;
+}
+.form-control:hover,
+.form-select:hover { border-color: #8aa9ff; }
+.form-control:focus,
+.form-select:focus,
+.btn:focus,
+.btn:active:focus {
+  border-color: #4c7dff;
+  box-shadow: 0 0 0 0.18rem rgba(76, 125, 255, 0.25);
+}
+
+/* Dropdown görünümü. */
+.form-select {
+  background-color: #f9fbff;
+  padding: 10px 14px;
+}
+
+.hint-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(120deg, #d9e7ff, #f0f5ff);
+  color: #1d3b7a;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field-label { font-weight: 700; color: #1f2937; }
+.footer-note { color: #6b7280; font-size: 0.9rem; }
+
+/* Butonlar: hover'da hafif yükselme. */
+.btn-primary {
+  background: linear-gradient(120deg, #4c7dff, #3658f7);
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 25px rgba(76, 125, 255, 0.25); }
+.btn-outline-secondary:hover { transform: translateY(-1px); }
+
+/* Kayıt listesi kartları. */
+.record-card {
+  border: 1px solid #e7ebf3;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.07);
+  background: #fff;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.pill.muhasebe { background: #e7f3ff; color: #1e4a8a; }
+.pill.teknik { background: #e6fff2; color: #0f7a4f; }
+.pill.ik { background: #fdf2d8; color: #8a5a00; }
+
+/* Başarı ikonu: yeşil tik + hover animasyonu. */
+.success-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #d7ffe7, #8de4b5);
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.success-icon-wrap:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 36px rgba(16, 185, 129, 0.32);
+}
+.success-icon-wrap svg {
+  width: 34px;
+  height: 34px;
+  stroke: #0f5132;
+  stroke-width: 3px;
+}
+
+/* Kayıt kartı metinleri taşma*/
+.text-clip {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Sil ikonu butonu. */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2px;
+}

@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Teşekkürler";
+}
+
+<div class="page-wrap">
+    <div class="form-wrapper">
+        <div class="form-shell text-center">
+            <div class="mb-3 d-flex justify-content-center">
+                <div class="success-icon-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+            <h1 class="form-title mb-2">Formunuz alındı</h1>
+            <p class="form-subtitle mb-4">Kaydınızı aldım, en kısa sürede dönüş yapacağım.</p>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+                <a asp-action="Create" class="btn btn-primary px-4">Yeni Form Gönder</a>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4">Gönderileri Gör</a>
+            </div>
+            <p class="footer-note mt-3 mb-0">Kayıt MSSQL’de dbo.ContactForms tablosuna düştü.</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+@model IEnumerable<ContactCase.Domain.Entities.ContactForm>
+@{
+    ViewData["Title"] = "Gönderiler";
+
+    string PillClass(ContactCase.Domain.Entities.Department dep) => dep switch
+    {
+        ContactCase.Domain.Entities.Department.Muhasebe => "pill muhasebe",
+        ContactCase.Domain.Entities.Department.TeknikDestek => "pill teknik",
+        ContactCase.Domain.Entities.Department.InsanKaynaklari => "pill ik",
+        _ => "pill"
+    };
+
+    string PillText(ContactCase.Domain.Entities.Department dep) => dep switch
+    {
+        ContactCase.Domain.Entities.Department.Muhasebe => "Muhasebe",
+        ContactCase.Domain.Entities.Department.TeknikDestek => "Teknik Destek",
+        ContactCase.Domain.Entities.Department.InsanKaynaklari => "İK",
+        _ => dep.ToString()
+    };
+}
+
+<div class="page-wrap">
+    <div class="form-wrapper">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <div>
+                <span class="hint-badge">Kayıtlar</span>
+                <h2 class="form-title mb-1">Gönderilen Formlar</h2>
+                <p class="form-subtitle mb-0">En yeni en üstte; istersen silip temizleyebilirsin.</p>
+            </div>
+            <a asp-action="Create" class="btn btn-primary">Yeni Form</a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">Henüz kayıt yok.</div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6">
+                        <div class="record-card p-3">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <div class="fw-bold text-clip">@item.FullName</div>
+                                    <div class="text-muted small text-clip">@item.Email</div>
+                                </div>
+                                <span class="@PillClass(item.Department)">@PillText(item.Department)</span>
+                            </div>
+                            <div class="text-muted small mb-2">@item.Phone</div>
+                            <div class="mb-3 text-clip">@item.Message</div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-muted small">@item.CreatedAt.ToLocalTime().ToString("g")</span>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-danger btn-sm icon-btn" title="Sil">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M4 7h16M10 11v6m4-6v6M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-9 0h10l-.7 11.2A1 1 0 0 1 14.3 20H9.7a1 1 0 0 1-.99-.88L8 7Z" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
